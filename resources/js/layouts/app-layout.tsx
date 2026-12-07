@@ -103,7 +103,7 @@ export default function AppLayout({ children, title }: { children: ReactNode; ti
                         A
                     </div>
                     <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-slate-900">ALANA & CO</p>
+                        <p className="truncate text-sm font-semibold text-slate-900">ALNA & CO</p>
                         <p className="truncate text-xs text-slate-500">{store.name ?? 'Toko'}</p>
                     </div>
                 </div>
@@ -129,7 +129,7 @@ export default function AppLayout({ children, title }: { children: ReactNode; ti
                     <div className="absolute inset-0 bg-slate-900/50" onClick={() => setSidebarOpen(false)} />
                     <div className="relative flex h-full w-72 max-w-[85%] flex-col bg-white shadow-xl">
                         <div className="flex h-16 items-center justify-between border-b border-slate-100 px-4">
-                            <span className="text-sm font-semibold text-slate-900">ALANA & CO</span>
+                            <span className="text-sm font-semibold text-slate-900">ALNA & CO</span>
                             <Button variant="ghost" size="icon" onClick={() => setSidebarOpen(false)} aria-label="Tutup menu">
                                 <X className="h-4 w-4" />
                             </Button>

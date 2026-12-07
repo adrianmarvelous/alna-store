@@ -1,4 +1,4 @@
-# Alana & co — Skema Database & Route
+# Alna & co — Skema Database & Route
 
 > Referensi teknis untuk implementasi. Semua uang: `decimal(15,2)`. Semua qty stok: `integer`. Semua tabel memakai `id` bigint auto-increment.
 

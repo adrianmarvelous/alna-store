@@ -1,4 +1,4 @@
-# Alana & co — Checklist Eksekusi
+# Alna & co — Checklist Eksekusi
 
 Status: **selesai** (Desember 2026). Semua item di bawah sudah dijalankan & diverifikasi kecuali yang ditandai `tidak dibuat`.
 
@@ -77,7 +77,7 @@ Status: **selesai** (Desember 2026). Semua item di bawah sudah dijalankan & dive
 
 ## Perubahan Domain (Des 2026)
 
-- Rebranding **Alana POS -> Alana & co** (butik pakaian wanita): nama app, manifest PWA, ikon, palet warna (rose), halaman offline, struk, dan pengaturan toko.
+- Rebranding **Alana POS -> Alna & co** (butik pakaian wanita): nama app, manifest PWA, ikon, palet warna (rose), halaman offline, struk, dan pengaturan toko.
 - Katalog demo diganti 6 kategori fashion (Atasan, Dress, Bawahan, Outerwear, Hijab, Aksesoris) dengan 27 produk, `min_stock` 5, SKU prefix `AC-`.
 - Tanpa varian ukuran/warna (sesuai keputusan: 1 SKU = 1 produk).
 

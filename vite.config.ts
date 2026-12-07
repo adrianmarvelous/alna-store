@@ -9,9 +9,9 @@ const root = import.meta.dirname;
 
 const manifest = {
     id: '/',
-    name: 'Alana & co',
-    short_name: 'Alana & co',
-    description: 'Boutique wanita Alana & co — aplikasi kasir (POS) yang cepat, bisa dipasang, dan siap offline.',
+    name: 'Alna & co',
+    short_name: 'Alna & co',
+    description: 'Boutique wanita Alna & co — aplikasi kasir (POS) yang cepat, bisa dipasang, dan siap offline.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

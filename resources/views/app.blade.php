@@ -7,7 +7,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <link rel="manifest" href="/build/manifest.webmanifest">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-        <title inertia>{{ config('app.name', 'Alana & co') }}</title>
+        <title inertia>{{ config('app.name', 'Alna & co') }}</title>
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx'])
         @inertiaHead

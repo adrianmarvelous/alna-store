@@ -29,7 +29,7 @@ export default function PosLayout({ children }: { children: ReactNode }) {
                         </Button>
                     </Link>
                     <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-slate-900">{store.name ?? 'Alana & co'}</p>
+                        <p className="truncate text-sm font-semibold text-slate-900">{store.name ?? 'Alna & co'}</p>
                         <p className="truncate text-[11px] text-slate-500">Kasir: {auth.user?.name}</p>
                     </div>
                 </div>

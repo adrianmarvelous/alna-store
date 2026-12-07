@@ -8,7 +8,7 @@ import { registerSW } from 'virtual:pwa-register';
 import { initOfflineSync } from '@/lib/offline/sync';
 import { initInstallPromptCapture } from '@/hooks/use-install-prompt';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Alana & co';
+const appName = import.meta.env.VITE_APP_NAME || 'Alna & co';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} — ${appName}` : appName),

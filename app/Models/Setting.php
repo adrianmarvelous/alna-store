@@ -9,11 +9,11 @@ use Illuminate\Database\Eloquent\Model;
 class Setting extends Model
 {
     public const DEFAULTS = [
-        'store_name' => 'Alana & co',
+        'store_name' => 'Alna & co',
         'store_address' => 'Jl. Kemang Raya No. 21, Jakarta Selatan',
         'store_phone' => '0812-3456-7890',
         'tax_percent' => '0',
-        'receipt_footer' => 'Terima kasih sudah belanja di Alana & co',
+        'receipt_footer' => 'Terima kasih sudah belanja di Alna & co',
         'currency' => 'IDR',
     ];
 

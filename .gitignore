@@ -28,3 +28,4 @@ Thumbs.db
 /public/sw.js
 /public/manifest.webmanifest
 /database/*.sqlite
+.env.deploy

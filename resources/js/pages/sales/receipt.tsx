@@ -50,7 +50,7 @@ export default function Receipt() {
                 )}
             >
                 <div className="text-center">
-                    <p className="text-sm font-bold uppercase">{settings.store_name ?? 'Alana & co'}</p>
+                    <p className="text-sm font-bold uppercase">{settings.store_name ?? 'Alna & co'}</p>
                     {settings.store_address && <p className="mt-0.5">{settings.store_address}</p>}
                     {settings.store_phone && <p>Telp: {settings.store_phone}</p>}
                 </div>
@@ -140,7 +140,7 @@ export default function Receipt() {
                 <div className="my-2 border-t border-dashed border-slate-400" />
 
                 <p className="text-center">{settings.receipt_footer ?? 'Terima kasih'}</p>
-                <p className="mt-1 text-center text-[10px] text-slate-500">Powered by Alana &amp; co</p>
+                <p className="mt-1 text-center text-[10px] text-slate-500">Powered by Alna &amp; co</p>
             </div>
         </div>
     );

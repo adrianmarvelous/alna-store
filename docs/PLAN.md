@@ -1,4 +1,4 @@
-# Alana & co — Rencana Proyek
+# Alna & co — Rencana Proyek
 
 > Aplikasi POS (Point of Sale) berbasis **Laravel 13 + React (Inertia.js)**, arsitektur SPA, dan dapat dipasang sebagai **PWA** (installable + offline-ready).
 > Domain: butik pakaian wanita.
@@ -10,7 +10,7 @@
 
 | Item | Nilai |
 |---|---|
-| Nama proyek | Alana & co |
+| Nama proyek | Alna & co |
 | Jenis usaha | Butik / toko baju perempuan |
 | Folder kerja | `C:\xampp\htdocs\alana` |
 | Framework backend | Laravel **13.11** (rilis terbaru saat dokumen dibuat, Des 2026) |

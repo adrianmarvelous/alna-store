@@ -1,6 +1,6 @@
-# Alana & co
+# Alna & co
 
-Aplikasi **Point of Sale (POS)** untuk **Alana & co — butik pakaian wanita**. Dibangun dengan **Laravel 13 + React 19 (Inertia.js)**: arsitektur SPA tanpa reload halaman, dapat dipasang sebagai **PWA**, dan mendukung **transaksi offline** dengan sinkronisasi otomatis.
+Aplikasi **Point of Sale (POS)** untuk **Alna & co — butik pakaian wanita**. Dibangun dengan **Laravel 13 + React 19 (Inertia.js)**: arsitektur SPA tanpa reload halaman, dapat dipasang sebagai **PWA**, dan mendukung **transaksi offline** dengan sinkronisasi otomatis.
 
 ---
 
