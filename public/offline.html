@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Offline — Alana &amp; co</title>
+        <style>
+            :root {
+                color-scheme: light;
+                font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            }
+            * { box-sizing: border-box; }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: grid;
+                place-items: center;
+                background: linear-gradient(135deg, #2b0a16, #9f1239);
+                color: #e2e8f0;
+                padding: 24px;
+            }
+            .card {
+                width: 100%;
+                max-width: 420px;
+                background: #ffffff;
+                color: #0f172a;
+                border-radius: 20px;
+                padding: 32px 24px;
+                text-align: center;
+                box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            }
+            .logo {
+                width: 64px;
+                height: 64px;
+                margin: 0 auto 16px;
+                border-radius: 16px;
+                background: #be123c;
+                color: #fff;
+                font-size: 32px;
+                font-weight: 700;
+                display: grid;
+                place-items: center;
+            }
+            h1 { margin: 0 0 8px; font-size: 20px; }
+            p { margin: 0 0 20px; color: #475569; font-size: 14px; line-height: 1.6; }
+            button {
+                appearance: none;
+                border: 0;
+                background: #be123c;
+                color: #fff;
+                font-size: 14px;
+                font-weight: 600;
+                padding: 12px 20px;
+                border-radius: 10px;
+                cursor: pointer;
+                width: 100%;
+            }
+            button:hover { background: #9f1239; }
+            small { display: block; margin-top: 16px; color: #94a3b8; font-size: 11px; }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <div class="logo">A</div>
+            <h1>Anda sedang offline</h1>
+            <p>
+                Halaman ini belum tersimpan di perangkat. Transaksi yang Anda buat saat offline akan
+                diantrikan dan otomatis dikirim ketika koneksi kembali.
+            </p>
+            <button onclick="window.location.reload()">Coba lagi</button>
+            <small>Alana &amp; co · Boutique Wanita</small>
+        </div>
+    </body>
+</html>
