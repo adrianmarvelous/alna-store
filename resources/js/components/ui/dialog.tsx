@@ -35,13 +35,17 @@ export function Dialog({ open, onClose, title, description, children, footer, cl
 
     return (
         <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4">
-            <div className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onClick={onClose} aria-hidden />
+            <div
+                className="animate-fade-in absolute inset-0 bg-slate-900/50 backdrop-blur-sm"
+                onClick={onClose}
+                aria-hidden
+            />
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-label={title}
                 className={cn(
-                    'relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white shadow-xl sm:max-w-lg sm:rounded-2xl',
+                    'animate-slide-up relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white shadow-xl scrollbar-thin sm:animate-scale-in sm:max-w-lg sm:rounded-2xl',
                     className,
                 )}
             >

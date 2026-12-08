@@ -13,18 +13,35 @@ export function Pagination<T>({ paginator }: { paginator: Paginated<T> }) {
     }
 
     const pages = paginator.links.filter((link) => cleanLabel(link.label) !== '');
+    const first = paginator.links[0]?.url;
+    const last = paginator.links[paginator.links.length - 1]?.url;
 
     return (
         <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 px-4 py-3 sm:flex-row">
             <p className="text-xs text-slate-500">
                 Menampilkan {paginator.from ?? 0}–{paginator.to ?? 0} dari {paginator.total} data
             </p>
-            <div className="flex items-center gap-1">
+
+            {/* Mobile: navigasi ringkas */}
+            <div className="flex w-full items-center justify-between gap-2 sm:hidden">
+                <Button variant="outline" size="sm" disabled={!first} onClick={() => first && router.get(first)}>
+                    <ChevronLeft className="h-4 w-4" /> Sebelumnya
+                </Button>
+                <span className="text-xs font-medium text-slate-600">
+                    {paginator.current_page} / {paginator.last_page}
+                </span>
+                <Button variant="outline" size="sm" disabled={!last} onClick={() => last && router.get(last)}>
+                    Berikutnya <ChevronRight className="h-4 w-4" />
+                </Button>
+            </div>
+
+            {/* Desktop: nomor halaman */}
+            <div className="hidden items-center gap-1 sm:flex">
                 <Button
                     variant="outline"
                     size="icon"
-                    disabled={!paginator.links[0]?.url}
-                    onClick={() => paginator.links[0]?.url && router.get(paginator.links[0].url)}
+                    disabled={!first}
+                    onClick={() => first && router.get(first)}
                     aria-label="Halaman sebelumnya"
                 >
                     <ChevronLeft className="h-4 w-4" />
@@ -44,11 +61,8 @@ export function Pagination<T>({ paginator }: { paginator: Paginated<T> }) {
                 <Button
                     variant="outline"
                     size="icon"
-                    disabled={!paginator.links[paginator.links.length - 1]?.url}
-                    onClick={() =>
-                        paginator.links[paginator.links.length - 1]?.url &&
-                        router.get(paginator.links[paginator.links.length - 1].url as string)
-                    }
+                    disabled={!last}
+                    onClick={() => last && router.get(last)}
                     aria-label="Halaman berikutnya"
                 >
                     <ChevronRight className="h-4 w-4" />

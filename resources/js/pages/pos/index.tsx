@@ -57,6 +57,7 @@ export default function PosIndex() {
     const [query, setQuery] = useState('');
     const [categoryId, setCategoryId] = useState<number | null>(null);
     const [payOpen, setPayOpen] = useState(false);
+    const [cartOpen, setCartOpen] = useState(false);
     const [method, setMethod] = useState<PaymentMethod>('cash');
     const [paid, setPaid] = useState('0');
     const [globalDiscount, setGlobalDiscount] = useState('0');
@@ -143,6 +144,7 @@ export default function PosIndex() {
             return;
         }
 
+        setCartOpen(false);
         setMethod('cash');
         setPaid('0');
         setGlobalDiscount('0');
@@ -213,99 +215,9 @@ export default function PosIndex() {
         });
     };
 
-    return (
-        <PosLayout>
-            <Head title="Kasir" />
-            <div className="flex h-full flex-col lg:flex-row">
-                <section className="flex min-h-0 flex-1 flex-col gap-3 p-3">
-                    <form onSubmit={handleBarcodeSubmit} className="flex gap-2">
-                        <div className="relative flex-1">
-                            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                            <Input
-                                ref={searchRef}
-                                value={query}
-                                onChange={(event) => setQuery(event.target.value)}
-                                placeholder="Scan barcode / cari produk (F2)"
-                                className="h-11 pl-9"
-                            />
-                        </div>
-                        {query && (
-                            <Button variant="outline" size="icon" className="h-11 w-11" onClick={() => setQuery('')} aria-label="Bersihkan">
-                                <X className="h-4 w-4" />
-                            </Button>
-                        )}
-                    </form>
+    const cartPanel = (
+        <>
 
-                    <div className="flex flex-wrap gap-1.5">
-                        <Button
-                            size="sm"
-                            variant={categoryId === null ? 'default' : 'outline'}
-                            onClick={() => setCategoryId(null)}
-                        >
-                            Semua
-                        </Button>
-                        {categories.map((category) => (
-                            <Button
-                                key={category.id}
-                                size="sm"
-                                variant={categoryId === category.id ? 'default' : 'outline'}
-                                onClick={() => setCategoryId(category.id)}
-                            >
-                                {category.name}
-                            </Button>
-                        ))}
-                    </div>
-
-                    <div className="min-h-0 flex-1 overflow-y-auto scrollbar-thin">
-                        {filtered.length === 0 ? (
-                            <EmptyState icon={Package} title="Produk tidak ditemukan" description="Coba kata kunci lain." />
-                        ) : (
-                            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
-                                {filtered.map((product) => {
-                                    const inCart = cartQty(lines, product.id);
-                                    const disabled = product.stock <= 0 || inCart >= product.stock;
-
-                                    return (
-                                        <button
-                                            key={product.id}
-                                            type="button"
-                                            disabled={disabled}
-                                            onClick={() => add(product)}
-                                            className={cn(
-                                                'flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-sm transition-all',
-                                                disabled ? 'opacity-50' : 'hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md',
-                                            )}
-                                        >
-                                            <div className="flex h-20 items-center justify-center bg-slate-50">
-                                                {product.image_url ? (
-                                                    <img src={product.image_url} alt={product.name} className="h-full w-full object-cover" />
-                                                ) : (
-                                                    <Package className="h-7 w-7 text-slate-300" />
-                                                )}
-                                            </div>
-                                            <div className="flex flex-1 flex-col gap-1 p-2.5">
-                                                <p className="line-clamp-2 text-xs font-medium leading-snug text-slate-800">
-                                                    {product.name}
-                                                </p>
-                                                <p className="text-sm font-semibold text-brand-700">
-                                                    {formatRupiah(product.sell_price)}
-                                                </p>
-                                                <div className="flex items-center justify-between text-[11px] text-slate-500">
-                                                    <span>
-                                                        Stok {product.stock} {product.unit}
-                                                    </span>
-                                                    {inCart > 0 && <Badge variant="default">{inCart}x</Badge>}
-                                                </div>
-                                            </div>
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        )}
-                    </div>
-                </section>
-
-                <aside className="flex w-full shrink-0 flex-col border-t border-slate-200 bg-white lg:h-full lg:w-[390px] lg:border-l lg:border-t-0">
                     <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
                         <div className="flex items-center gap-2">
                             <ShoppingCart className="h-4 w-4 text-brand-600" />
@@ -313,6 +225,15 @@ export default function PosIndex() {
                             <Badge variant="secondary">{itemCount}</Badge>
                         </div>
                         <div className="flex items-center gap-1">
+                            <Button
+                                variant="ghost"
+                                size="icon"
+                                className="lg:hidden"
+                                onClick={() => setCartOpen(false)}
+                                aria-label="Tutup keranjang"
+                            >
+                                <X className="h-4 w-4" />
+                            </Button>
                             {!online && (
                                 <Badge variant="warning">
                                     <WifiOff className="h-3 w-3" /> {pending} antre
@@ -395,7 +316,7 @@ export default function PosIndex() {
                         )}
                     </div>
 
-                    <div className="space-y-2 border-t border-slate-200 px-4 py-3">
+                    <div className="space-y-2 border-t border-slate-200 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
                         <div className="flex justify-between text-sm text-slate-600">
                             <span>Subtotal</span>
                             <span className="tabular">{formatRupiah(subtotal)}</span>
@@ -414,7 +335,171 @@ export default function PosIndex() {
                             <Banknote className="h-5 w-5" /> Bayar (F4)
                         </Button>
                     </div>
+                
+        </>
+    );
+
+    return (
+        <PosLayout>
+            <Head title="Kasir" />
+            <div className="flex h-full min-h-0 flex-col lg:flex-row">
+                <section className="flex min-h-0 flex-1 flex-col gap-3 p-3 pb-24 lg:pb-3">
+                    <form onSubmit={handleBarcodeSubmit} className="flex gap-2">
+                        <div className="relative flex-1">
+                            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                            <Input
+                                ref={searchRef}
+                                value={query}
+                                onChange={(event) => setQuery(event.target.value)}
+                                placeholder="Scan barcode / cari produk (F2)"
+                                className="h-11 pl-9"
+                            />
+                        </div>
+                        {query && (
+                            <Button variant="outline" size="icon" className="h-11 w-11" onClick={() => setQuery('')} aria-label="Bersihkan">
+                                <X className="h-4 w-4" />
+                            </Button>
+                        )}
+                    </form>
+
+                    <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 scrollbar-thin lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0">
+                        <Button
+                            size="sm"
+                            className="shrink-0"
+                            variant={categoryId === null ? 'default' : 'outline'}
+                            onClick={() => setCategoryId(null)}
+                        >
+                            Semua
+                        </Button>
+                        {categories.map((category) => (
+                            <Button
+                                key={category.id}
+                                size="sm"
+                                className="shrink-0"
+                                variant={categoryId === category.id ? 'default' : 'outline'}
+                                onClick={() => setCategoryId(category.id)}
+                            >
+                                {category.name}
+                            </Button>
+                        ))}
+                    </div>
+
+                    <div className="min-h-0 flex-1 overflow-y-auto scrollbar-thin">
+                        {filtered.length === 0 ? (
+                            <EmptyState icon={Package} title="Produk tidak ditemukan" description="Coba kata kunci lain." />
+                        ) : (
+                            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
+                                {filtered.map((product, index) => {
+                                    const inCart = cartQty(lines, product.id);
+                                    const disabled = product.stock <= 0 || inCart >= product.stock;
+
+                                    return (
+                                        <button
+                                            key={product.id}
+                                            type="button"
+                                            disabled={disabled}
+                                            onClick={() => add(product)}
+                                            style={{ animationDelay: `${Math.min(index, 11) * 22}ms` }}
+                                            className={cn(
+                                                'animate-slide-up flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-sm transition-all duration-200',
+                                                disabled
+                                                    ? 'opacity-50'
+                                                    : 'hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md active:scale-[0.97]',
+                                            )}
+                                        >
+                                            <div className="flex h-20 items-center justify-center bg-slate-50">
+                                                {product.image_url ? (
+                                                    <img src={product.image_url} alt={product.name} className="h-full w-full object-cover" />
+                                                ) : (
+                                                    <Package className="h-7 w-7 text-slate-300" />
+                                                )}
+                                            </div>
+                                            <div className="flex flex-1 flex-col gap-1 p-2.5">
+                                                <p className="line-clamp-2 text-xs font-medium leading-snug text-slate-800">
+                                                    {product.name}
+                                                </p>
+                                                <p className="text-sm font-semibold text-brand-700">
+                                                    {formatRupiah(product.sell_price)}
+                                                </p>
+                                                <div className="flex items-center justify-between text-[11px] text-slate-500">
+                                                    <span>
+                                                        Stok {product.stock} {product.unit}
+                                                    </span>
+                                                    {inCart > 0 && <Badge variant="default">{inCart}x</Badge>}
+                                                </div>
+                                            </div>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        )}
+                    </div>
+                </section>
+
+                {/* Desktop: panel keranjang */}
+                <aside className="hidden w-[390px] shrink-0 flex-col border-l border-slate-200 bg-white lg:flex">
+                    {cartPanel}
                 </aside>
+
+                {/* Mobile: bar ringkas di bawah */}
+                <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur lg:hidden">
+                    <div className="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={() => setCartOpen(true)}
+                            className="flex min-w-0 flex-1 items-center gap-3 rounded-xl bg-slate-50 px-3 py-2 text-left transition-colors active:bg-slate-100"
+                        >
+                            <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-white">
+                                <ShoppingCart className="h-4 w-4" />
+                                {itemCount > 0 && (
+                                    <span
+                                        key={itemCount}
+                                        className="animate-pop absolute -right-1.5 -top-1.5 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-brand-700 ring-2 ring-brand-600"
+                                    >
+                                        {itemCount}
+                                    </span>
+                                )}
+                            </span>
+                            <span className="min-w-0">
+                                <span className="block text-[11px] text-slate-500">
+                                    {itemCount > 0 ? `${itemCount} item` : 'Keranjang kosong'}
+                                </span>
+                                <span className="tabular block truncate text-sm font-semibold text-slate-900">
+                                    {formatRupiah(total)}
+                                </span>
+                            </span>
+                        </button>
+                        <Button className="h-12 px-5" disabled={lines.length === 0} onClick={openPayment}>
+                            <Banknote className="h-4 w-4" /> Bayar
+                        </Button>
+                    </div>
+                </div>
+
+                {/* Mobile: sheet keranjang */}
+                <div
+                    className={cn('fixed inset-0 z-40 lg:hidden', !cartOpen && 'pointer-events-none')}
+                    aria-hidden={!cartOpen}
+                >
+                    <div
+                        onClick={() => setCartOpen(false)}
+                        aria-hidden
+                        className={cn(
+                            'absolute inset-0 bg-slate-900/50 transition-opacity duration-300',
+                            cartOpen ? 'opacity-100' : 'opacity-0',
+                        )}
+                    />
+                    <div
+                        role="dialog"
+                        aria-label="Keranjang"
+                        className={cn(
+                            'absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col rounded-t-2xl bg-white shadow-2xl transition-transform duration-300 ease-out',
+                            cartOpen ? 'translate-y-0' : 'translate-y-full',
+                        )}
+                    >
+                        <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-slate-300" />
+                        {cartPanel}
+                    </div>
+                </div>
             </div>
 
             <Dialog

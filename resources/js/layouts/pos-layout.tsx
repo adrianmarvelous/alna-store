@@ -21,7 +21,7 @@ export default function PosLayout({ children }: { children: ReactNode }) {
 
     return (
         <div className="flex h-screen flex-col bg-slate-100">
-            <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-3 sm:px-5">
+            <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-3 pt-[env(safe-area-inset-top)] sm:px-5">
                 <div className="flex min-w-0 items-center gap-3">
                     <Link href="/dashboard">
                         <Button variant="outline" size="sm">
@@ -43,7 +43,7 @@ export default function PosLayout({ children }: { children: ReactNode }) {
                     )}
                 </div>
             </header>
-            <div className="min-h-0 flex-1">{children}</div>
+            <div className="page-enter min-h-0 flex-1">{children}</div>
         </div>
     );
 }

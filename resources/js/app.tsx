@@ -48,7 +48,8 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
         onNeedRefresh() {
             toast('Versi baru tersedia', {
                 description: 'Muat ulang untuk memakai versi terbaru aplikasi.',
-                duration: Infinity,
+                duration: 20000,
+                position: 'bottom-center',
                 action: {
                     label: 'Muat ulang',
                     onClick: () => void updateSW(true),
@@ -56,7 +57,7 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
             });
         },
         onOfflineReady() {
-            toast.success('Aplikasi siap dipakai offline.');
+            toast.success('Aplikasi siap dipakai offline.', { position: 'bottom-center' });
         },
     });
 }

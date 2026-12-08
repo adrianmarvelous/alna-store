@@ -126,8 +126,12 @@ export default function AppLayout({ children, title }: { children: ReactNode; ti
 
             {sidebarOpen && (
                 <div className="fixed inset-0 z-50 lg:hidden">
-                    <div className="absolute inset-0 bg-slate-900/50" onClick={() => setSidebarOpen(false)} />
-                    <div className="relative flex h-full w-72 max-w-[85%] flex-col bg-white shadow-xl">
+                    <div
+                        className="animate-fade-in absolute inset-0 bg-slate-900/50"
+                        onClick={() => setSidebarOpen(false)}
+                        aria-hidden
+                    />
+                    <div className="animate-slide-in-right relative flex h-full w-72 max-w-[85%] flex-col bg-white shadow-xl">
                         <div className="flex h-16 items-center justify-between border-b border-slate-100 px-4">
                             <span className="text-sm font-semibold text-slate-900">ALNA & CO</span>
                             <Button variant="ghost" size="icon" onClick={() => setSidebarOpen(false)} aria-label="Tutup menu">
@@ -145,7 +149,7 @@ export default function AppLayout({ children, title }: { children: ReactNode; ti
             )}
 
             <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
-                <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6">
+                <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 pt-[env(safe-area-inset-top)] backdrop-blur sm:px-6">
                     <div className="flex min-w-0 items-center gap-3">
                         <Button
                             variant="ghost"
@@ -187,7 +191,7 @@ export default function AppLayout({ children, title }: { children: ReactNode; ti
                     </div>
                 </header>
 
-                <main className="flex-1 p-4 sm:p-6">{children}</main>
+                <main key={page.component} className="page-enter flex-1 p-4 sm:p-6">{children}</main>
             </div>
         </div>
     );

@@ -25,6 +25,13 @@
 
     html {
         -webkit-tap-highlight-color: transparent;
+        scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
     }
 
     input[type='number']::-webkit-outer-spin-button,
@@ -42,6 +49,87 @@
 
     .tabular {
         font-variant-numeric: tabular-nums;
+    }
+
+    .animate-fade-in {
+        animation: alna-fade-in 0.22s ease-out both;
+    }
+
+    .animate-slide-up {
+        animation: alna-slide-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .animate-scale-in {
+        animation: alna-scale-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .animate-slide-in-right {
+        animation: alna-slide-in-right 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .animate-pop {
+        animation: alna-pop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Transisi halaman Inertia */
+    .page-enter {
+        animation: alna-slide-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+
+/* ===== Animasi ===== */
+@keyframes alna-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes alna-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes alna-scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes alna-slide-in-right {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes alna-pop {
+    0% {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
     }
 }
 
@@ -77,5 +165,18 @@
 
     .no-print {
         display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-in,
+    .animate-slide-up,
+    .animate-scale-in,
+    .animate-slide-in-right,
+    .animate-pop,
+    .page-enter {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
