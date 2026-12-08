@@ -22,7 +22,7 @@ Aplikasi **Point of Sale (POS)** untuk **Alna & co — butik pakaian wanita**. D
 | Bagian | Teknologi |
 |---|---|
 | Backend | Laravel 13 (`13.45`), PHP 8.5 |
-| Database | MySQL / MariaDB (`alana_pos`) |
+| Database | MySQL / MariaDB (`alna_pos`) |
 | Frontend | React 19, TypeScript, Inertia.js v3 |
 | Build | Vite 8 + `laravel-vite-plugin`, Tailwind CSS v4, `vite-plugin-pwa` (`injectManifest`) |
 | State | Zustand (keranjang) + Dexie (antrian offline) |
@@ -51,7 +51,7 @@ Copy-Item .env.example .env
 php artisan key:generate
 
 # 3. Database
-& "C:\xampp\mysql\bin\mysql.exe" -u root -e "CREATE DATABASE IF NOT EXISTS alana_pos CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+& "C:\xampp\mysql\bin\mysql.exe" -u root -e "CREATE DATABASE IF NOT EXISTS alna_pos CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 php artisan migrate --seed
 
 # 4. Storage & build
@@ -78,8 +78,8 @@ php artisan serve    # terminal 2
 
 | Peran | Email | Password |
 |---|---|---|
-| Admin | `admin@alana.test` | `password` |
-| Kasir | `kasir@alana.test` | `password` |
+| Admin | `admin@alna.test` | `password` |
+| Kasir | `kasir@alna.test` | `password` |
 
 Seeder membuat katalog butik: **6 kategori** (Atasan, Dress, Bawahan, Outerwear, Hijab, Aksesoris), **27 produk fashion wanita**, 3 pelanggan, dan ±28 transaksi contoh 7 hari terakhir. Stok minimum default 5 pcs; SKU berawalan `AC-`.
 

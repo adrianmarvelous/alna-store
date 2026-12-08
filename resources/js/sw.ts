@@ -29,7 +29,7 @@ self.addEventListener('activate', () => {
 registerRoute(
     ({ request }) => request.mode === 'navigate',
     new NetworkFirst({
-        cacheName: 'alana-pages',
+        cacheName: 'alna-pages',
         networkTimeoutSeconds: 4,
         plugins: [new CacheableResponsePlugin({ statuses: [0, 200] })],
     }),
@@ -39,7 +39,7 @@ registerRoute(
 registerRoute(
     /\/storage\/.*/i,
     new CacheFirst({
-        cacheName: 'alana-images',
+        cacheName: 'alna-images',
         plugins: [
             new ExpirationPlugin({ maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 30 }),
             new CacheableResponsePlugin({ statuses: [0, 200] }),
@@ -51,7 +51,7 @@ registerRoute(
 registerRoute(
     /^https:\/\/fonts\.(?:bunny|googleapis|gstatic)\.com\/.*/i,
     new CacheFirst({
-        cacheName: 'alana-fonts',
+        cacheName: 'alna-fonts',
         plugins: [
             new ExpirationPlugin({ maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 }),
             new CacheableResponsePlugin({ statuses: [0, 200] }),

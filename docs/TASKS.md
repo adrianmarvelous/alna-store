@@ -10,7 +10,7 @@ Status: **selesai** (Desember 2026). Semua item di bawah sudah dijalankan & dive
 - [x] Scaffold `laravel/laravel:^13.0` ? Laravel Framework **13.45.0**
 - [x] Starter kit resmi React (`laravel/react-starter-kit`) **tidak dipakai**: versi main memakai `vite-plus` eksperimental yang menyulitkan integrasi PWA ? setup manual Inertia v3 + React 19 + TS + Tailwind v4
 - [x] Pindahkan scaffold ke folder kerja, `docs/` dipertahankan
-- [x] DB `alana_pos` dibuat + `.env` (MySQL, `Asia/Jakarta`, locale `id`)
+- [x] DB `alna_pos` dibuat + `.env` (MySQL, `Asia/Jakarta`, locale `id`)
 - [x] `npm install` + `zustand dexie` + `-D vite-plugin-pwa`
 - [x] `php artisan migrate`
 - [x] `AppLayout` (sidebar + topbar), `PosLayout`, `AuthLayout`
@@ -77,7 +77,7 @@ Status: **selesai** (Desember 2026). Semua item di bawah sudah dijalankan & dive
 
 ## Perubahan Domain (Des 2026)
 
-- Rebranding **Alana POS -> Alna & co** (butik pakaian wanita): nama app, manifest PWA, ikon, palet warna (rose), halaman offline, struk, dan pengaturan toko.
+- Rebranding menjadi **Alna & co** (butik pakaian wanita): nama app, manifest PWA, ikon, palet warna (rose), halaman offline, struk, dan pengaturan toko.
 - Katalog demo diganti 6 kategori fashion (Atasan, Dress, Bawahan, Outerwear, Hijab, Aksesoris) dengan 27 produk, `min_stock` 5, SKU prefix `AC-`.
 - Tanpa varian ukuran/warna (sesuai keputusan: 1 SKU = 1 produk).
 

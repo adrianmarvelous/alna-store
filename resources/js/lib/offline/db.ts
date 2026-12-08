@@ -19,15 +19,15 @@ export interface PendingSale {
     error?: string;
 }
 
-class AlanaDatabase extends Dexie {
+class AlnaDatabase extends Dexie {
     pendingSales!: Table<PendingSale, number>;
 
     constructor() {
-        super('alana-pos');
+        super('alna-pos');
         this.version(1).stores({
             pendingSales: '++id, key, status, created_at',
         });
     }
 }
 
-export const offlineDb = new AlanaDatabase();
+export const offlineDb = new AlnaDatabase();

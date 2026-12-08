@@ -5,7 +5,7 @@
 #   bash scripts/sync-public.sh
 #
 # Struktur yang diasumsikan:
-#   ~/domains/<domain>/alana-store   <- repo ini
+#   ~/domains/<domain>/<folder-repo>   <- repo ini
 #   ~/domains/<domain>/public_html   <- document root
 
 set -euo pipefail
@@ -39,24 +39,26 @@ cp "$APP_DIR/public/robots.txt" "$WEB_ROOT/robots.txt"
 rm -rf "$WEB_ROOT/icons"
 cp -R "$APP_DIR/public/icons" "$WEB_ROOT/icons"
 
-# 2. Front controller yang menunjuk ke vendor aplikasi.
-cat > "$WEB_ROOT/index.php" <<'PHP'
+# 2. Front controller yang menunjuk ke vendor aplikasi (folder dideteksi otomatis).
+cat > "$WEB_ROOT/index.php" <<PHP
 <?php
 
-use Illuminate\Foundation\Application;
-use Illuminate\Http\Request;
+use Illuminate\\Foundation\\Application;
+use Illuminate\\Http\\Request;
 
 define('LARAVEL_START', microtime(true));
 
-if (file_exists($maintenance = __DIR__.'/../alana-store/storage/framework/maintenance.php')) {
-    require $maintenance;
+\$app_path = __DIR__.'/../$APP_FOLDER';
+
+if (file_exists(\$maintenance = \$app_path.'/storage/framework/maintenance.php')) {
+    require \$maintenance;
 }
 
-require __DIR__.'/../alana-store/vendor/autoload.php';
+require \$app_path.'/vendor/autoload.php';
 
-$app = require_once __DIR__.'/../alana-store/bootstrap/app.php';
+\$app = require_once \$app_path.'/bootstrap/app.php';
 
-$app->handleRequest(Request::capture());
+\$app->handleRequest(Request::capture());
 PHP
 
 # 3. Symlink storage untuk gambar produk.

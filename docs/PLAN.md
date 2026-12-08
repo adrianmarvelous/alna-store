@@ -15,7 +15,7 @@
 | Folder kerja | `C:\xampp\htdocs\alana` |
 | Framework backend | Laravel **13.11** (rilis terbaru saat dokumen dibuat, Des 2026) |
 | PHP | **8.5.12** (NTS, VC22 x64) |
-| Database | MySQL/MariaDB **10.4.21** (XAMPP) — DB baru `alana_pos` |
+| Database | MySQL/MariaDB **10.4.21** (XAMPP) — DB baru `alna_pos` |
 | Frontend | React **19** + TypeScript + Inertia.js **3** + Vite **8** |
 | Styling | Tailwind CSS **v4** |
 | Offline/PWA | `vite-plugin-pwa` (Workbox) + Dexie (antrian transaksi offline) |
@@ -178,7 +178,7 @@ Implementasi: kolom `role` pada `users` + middleware `EnsureRole` + Policy. Tanp
 
 ## 8. Kriteria Selesai (Definition of Done)
 
-1. `php artisan migrate:fresh --seed` sukses di MySQL `alana_pos`; seeder membuat ≥ 3 kategori, ≥ 20 produk, 1 akun admin.
+1. `php artisan migrate:fresh --seed` sukses di MySQL `alna_pos`; seeder membuat ≥ 3 kategori, ≥ 20 produk, 1 akun admin.
 2. Login admin & kasir berfungsi; kasir mendapat 403 di `/reports`, `/products` (non-GET), dan `/stock/adjust`.
 3. Alur kasir: pilih produk â†’ bayar tunai â†’ struk tampil â†’ stok berkurang â†’ tercatat di riwayat stok.
 4. Laporan hari ini tampil dan bisa di-export CSV.
@@ -201,7 +201,7 @@ npm install zustand dexie lucide-react sonner clsx tailwind-merge class-variance
 npm install -D vite-plugin-pwa
 
 # DB (XAMPP MySQL harus aktif)
-& "C:\xampp\mysql\bin\mysql.exe" -u root -e "CREATE DATABASE alana_pos CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+& "C:\xampp\mysql\bin\mysql.exe" -u root -e "CREATE DATABASE alna_pos CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 
 php artisan storage:link
 php artisan migrate --seed

@@ -30,9 +30,9 @@ export default function Dashboard() {
 
     useEffect(() => {
         const handler = () => router.reload();
-        window.addEventListener('alana:synced', handler);
+        window.addEventListener('alna:synced', handler);
 
-        return () => window.removeEventListener('alana:synced', handler);
+        return () => window.removeEventListener('alna:synced', handler);
     }, []);
 
     return (

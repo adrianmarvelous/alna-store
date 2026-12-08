@@ -29,7 +29,7 @@ export default function Login() {
                         autoFocus
                         value={data.email}
                         onChange={(event) => setData('email', event.target.value)}
-                        placeholder="admin@alana.test"
+                        placeholder="admin@alna.test"
                     />
                 </FormField>
 
@@ -61,8 +61,8 @@ export default function Login() {
 
                 <div className="rounded-lg bg-slate-50 p-3 text-xs text-slate-500">
                     <p className="font-medium text-slate-700">Akun demo</p>
-                    <p>Admin: admin@alana.test / password</p>
-                    <p>Kasir: kasir@alana.test / password</p>
+                    <p>Admin: admin@alna.test / password</p>
+                    <p>Kasir: kasir@alna.test / password</p>
                 </div>
             </form>
         </AuthLayout>

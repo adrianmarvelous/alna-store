@@ -99,7 +99,7 @@ export const useCartStore = create<CartState>()(
                 set((state) => ({ lines: state.lines.filter((line) => line.productId !== productId) })),
             clear: () => set({ lines: [] }),
         }),
-        { name: 'alana-cart', version: 1 },
+        { name: 'alna-cart', version: 1 },
     ),
 );
 

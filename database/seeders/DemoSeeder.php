@@ -20,13 +20,13 @@ class DemoSeeder extends Seeder
         Setting::putMany(Setting::DEFAULTS);
 
         $admin = User::query()->firstOrCreate(
-            ['email' => 'admin@alana.test'],
-            ['name' => 'Admin Alana', 'password' => 'password', 'role' => 'admin', 'is_active' => true],
+            ['email' => 'admin@alna.test'],
+            ['name' => 'Admin Alna', 'password' => 'password', 'role' => 'admin', 'is_active' => true],
         );
 
         $kasir = User::query()->firstOrCreate(
-            ['email' => 'kasir@alana.test'],
-            ['name' => 'Kasir Alana', 'password' => 'password', 'role' => 'kasir', 'is_active' => true],
+            ['email' => 'kasir@alna.test'],
+            ['name' => 'Kasir Alna', 'password' => 'password', 'role' => 'kasir', 'is_active' => true],
         );
 
         if (Product::query()->exists()) {

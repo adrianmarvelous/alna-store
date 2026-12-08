@@ -72,11 +72,11 @@ export async function syncPendingSales(): Promise<{ synced: number; failed: numb
     }
 
     if (authError) {
-        window.dispatchEvent(new CustomEvent('alana:sync-auth-error'));
+        window.dispatchEvent(new CustomEvent('alna:sync-auth-error'));
     }
 
     if (synced > 0) {
-        window.dispatchEvent(new CustomEvent('alana:synced', { detail: { synced, failed } }));
+        window.dispatchEvent(new CustomEvent('alna:synced', { detail: { synced, failed } }));
     }
 
     return { synced, failed };

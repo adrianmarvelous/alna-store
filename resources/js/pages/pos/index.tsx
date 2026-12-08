@@ -110,12 +110,12 @@ export default function PosIndex() {
 
         const authError = () => toast.warning('Sesi berakhir. Masuk kembali untuk mengirim transaksi offline.');
 
-        window.addEventListener('alana:synced', refresh);
-        window.addEventListener('alana:sync-auth-error', authError);
+        window.addEventListener('alna:synced', refresh);
+        window.addEventListener('alna:sync-auth-error', authError);
 
         return () => {
-            window.removeEventListener('alana:synced', refresh);
-            window.removeEventListener('alana:sync-auth-error', authError);
+            window.removeEventListener('alna:synced', refresh);
+            window.removeEventListener('alna:sync-auth-error', authError);
         };
     }, []);
 

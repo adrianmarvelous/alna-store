@@ -115,7 +115,7 @@ erDiagram
 $table->enum('role', ['admin', 'kasir'])->default('kasir')->after('password');
 $table->boolean('is_active')->default(true)->after('role');
 ```
-Seeder: `admin@alana.test / password`, `kasir@alana.test / password`.
+Seeder: `admin@alna.test / password`, `kasir@alna.test / password`.
 
 ### `categories`
 ```php
