@@ -112,6 +112,18 @@ export default function Receipt() {
                             <span>{formatRupiah(sale.tax, false)}</span>
                         </div>
                     )}
+                    {Number(sale.packing_fee) > 0 && (
+                        <div className="flex justify-between">
+                            <span>Biaya Packing</span>
+                            <span>{formatRupiah(sale.packing_fee, false)}</span>
+                        </div>
+                    )}
+                    {Number(sale.shipping_fee) > 0 && (
+                        <div className="flex justify-between">
+                            <span>Ongkir</span>
+                            <span>{formatRupiah(sale.shipping_fee, false)}</span>
+                        </div>
+                    )}
                     <div className="flex justify-between border-t border-dashed border-slate-400 pt-1 text-xs font-bold">
                         <span>TOTAL</span>
                         <span>{formatRupiah(sale.total, false)}</span>

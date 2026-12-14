@@ -16,6 +16,8 @@ use Illuminate\Validation\ValidationException;
 
 class CheckoutAction
 {
+    public const PACKING_FEE = 1000.00;
+
     public function execute(array $data, User $user): Sale
     {
         try {
@@ -103,7 +105,9 @@ class CheckoutAction
         $discount = min(max(0.0, round((float) ($data['discount'] ?? 0), 2)), $subtotal);
         $taxPercent = (float) Setting::get('tax_percent', 0);
         $tax = round(($subtotal - $discount) * $taxPercent / 100, 2);
-        $total = round($subtotal - $discount + $tax, 2);
+        $packingFee = self::PACKING_FEE;
+        $shippingFee = max(0.0, round((float) ($data['shipping_fee'] ?? 0), 2));
+        $total = round($subtotal - $discount + $tax + $packingFee + $shippingFee, 2);
 
         $method = $data['payment_method'];
         $paid = round((float) $data['paid'], 2);
@@ -126,6 +130,8 @@ class CheckoutAction
             'subtotal' => $subtotal,
             'discount' => $discount,
             'tax' => $tax,
+            'packing_fee' => $packingFee,
+            'shipping_fee' => $shippingFee,
             'total' => $total,
             'paid' => $paid,
             'change' => round($paid - $total, 2),

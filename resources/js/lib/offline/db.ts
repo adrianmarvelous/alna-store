@@ -6,6 +6,7 @@ export interface CheckoutPayload {
     payment_method: 'cash' | 'qris' | 'debit' | 'credit';
     paid: number;
     discount: number;
+    shipping_fee: number;
     note: string;
     items: Array<{ product_id: number; qty: number; discount: number }>;
 }

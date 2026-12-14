@@ -61,6 +61,8 @@ export interface Sale {
     subtotal: string;
     discount: string;
     tax: string;
+    packing_fee: string;
+    shipping_fee: string;
     total: string;
     paid: string;
     change: string;

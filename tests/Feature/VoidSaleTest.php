@@ -30,7 +30,7 @@ class VoidSaleTest extends TestCase
             'idempotency_key' => (string) Str::uuid(),
             'customer_id' => null,
             'payment_method' => 'cash',
-            'paid' => 20000,
+            'paid' => 25000,
             'discount' => 0,
             'note' => null,
             'items' => [['product_id' => $product->id, 'qty' => 2, 'discount' => 0]],

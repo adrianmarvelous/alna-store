@@ -64,6 +64,8 @@ erDiagram
         decimal subtotal
         decimal discount
         decimal tax
+        decimal packing_fee
+        decimal shipping_fee
         decimal total
         decimal paid
         decimal change
@@ -159,6 +161,8 @@ $table->foreignId('customer_id')->nullable()->constrained()->nullOnDelete();
 $table->decimal('subtotal', 15, 2);
 $table->decimal('discount', 15, 2)->default(0);
 $table->decimal('tax', 15, 2)->default(0);
+$table->decimal('packing_fee', 15, 2)->default(0);
+$table->decimal('shipping_fee', 15, 2)->default(0);
 $table->decimal('total', 15, 2);
 $table->decimal('paid', 15, 2);
 $table->decimal('change', 15, 2)->default(0);
@@ -211,6 +215,7 @@ Key default: `store_name`, `store_address`, `store_phone`, `tax_percent`, `recei
 | Aturan | Lokasi implementasi |
 |---|---|
 | Total dihitung ulang dari item (bukan dari client) | `CheckoutAction` |
+| Biaya packing tetap Rp1.000 (`CheckoutAction::PACKING_FEE`), ongkir dari input kasir (`shipping_fee`) | `CheckoutAction` |
 | `paid >= total` untuk `cash`, tanpa validasi ini untuk non-cash | `CheckoutRequest::withValidator` |
 | Stok tidak boleh negatif saat checkout | `CheckoutAction` (`lockForUpdate`) |
 | Invoice `INV-{Ymd}-{seq}` per hari, retry 3× bila bentrok | `InvoiceNumber` support class |
@@ -279,6 +284,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
   "payment_method": "cash",
   "paid": 50000,
   "discount": 0,
+  "shipping_fee": 0,
   "note": "",
   "items": [
     { "product_id": 12, "qty": 2, "discount": 0 }

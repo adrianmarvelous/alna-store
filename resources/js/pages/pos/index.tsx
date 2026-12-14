@@ -32,6 +32,7 @@ interface PosProps extends PageProps {
     products: Product[];
     customers: Customer[];
     taxPercent: number;
+    packingFee: number;
 }
 
 const methods: Array<{ value: PaymentMethod; label: string; icon: typeof Banknote }> = [
@@ -42,7 +43,7 @@ const methods: Array<{ value: PaymentMethod; label: string; icon: typeof Banknot
 ];
 
 export default function PosIndex() {
-    const { products, customers, taxPercent } = usePage<PosProps>().props;
+    const { products, customers, taxPercent, packingFee } = usePage<PosProps>().props;
     const online = useOnlineStatus();
     const searchRef = useRef<HTMLInputElement>(null);
 
@@ -61,6 +62,7 @@ export default function PosIndex() {
     const [method, setMethod] = useState<PaymentMethod>('cash');
     const [paid, setPaid] = useState('0');
     const [globalDiscount, setGlobalDiscount] = useState('0');
+    const [shippingFee, setShippingFee] = useState('0');
     const [note, setNote] = useState('');
     const [customerId, setCustomerId] = useState<string>('');
     const [idempotencyKey, setIdempotencyKey] = useState('');
@@ -94,7 +96,8 @@ export default function PosIndex() {
     const subtotal = cartSubtotal(lines);
     const discountValue = Math.min(Math.max(Number(globalDiscount) || 0, 0), subtotal);
     const taxValue = Math.round(((subtotal - discountValue) * taxPercent) / 100);
-    const total = Math.max(subtotal - discountValue + taxValue, 0);
+    const shippingFeeValue = Math.max(Number(shippingFee) || 0, 0);
+    const total = Math.max(subtotal - discountValue + taxValue + packingFee + shippingFeeValue, 0);
     const paidValue = Number(paid) || 0;
     const change = Math.max(paidValue - total, 0);
     const itemCount = cartItemCount(lines);
@@ -148,6 +151,7 @@ export default function PosIndex() {
         setMethod('cash');
         setPaid('0');
         setGlobalDiscount('0');
+        setShippingFee('0');
         setNote('');
         setCustomerId('');
         setIdempotencyKey(crypto.randomUUID());
@@ -182,6 +186,7 @@ export default function PosIndex() {
             payment_method: method,
             paid: method === 'cash' ? paidValue : total,
             discount: discountValue,
+            shipping_fee: shippingFeeValue,
             note: note.trim(),
             items: lines.map((line) => ({
                 product_id: line.productId,
@@ -327,6 +332,10 @@ export default function PosIndex() {
                                 <span className="tabular">{formatRupiah(taxValue)}</span>
                             </div>
                         )}
+                        <div className="flex justify-between text-sm text-slate-500">
+                            <span>Biaya Packing</span>
+                            <span className="tabular">{formatRupiah(packingFee)}</span>
+                        </div>
                         <div className="flex items-center justify-between border-t border-dashed border-slate-200 pt-2">
                             <span className="text-sm font-medium text-slate-700">Total</span>
                             <span className="text-lg font-bold text-slate-900 tabular">{formatRupiah(total)}</span>
@@ -545,7 +554,7 @@ export default function PosIndex() {
                         })}
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                         <div>
                             <Label htmlFor="discount">Diskon (Rp)</Label>
                             <Input
@@ -557,6 +566,16 @@ export default function PosIndex() {
                             />
                         </div>
                         <div>
+                            <Label htmlFor="shipping-fee">Ongkir (Rp)</Label>
+                            <Input
+                                id="shipping-fee"
+                                type="number"
+                                min={0}
+                                value={shippingFee}
+                                onChange={(event) => setShippingFee(event.target.value)}
+                            />
+                        </div>
+                        <div className="col-span-2 sm:col-span-1">
                             <Label htmlFor="customer">Pelanggan</Label>
                             <select
                                 id="customer"
@@ -610,6 +629,14 @@ export default function PosIndex() {
                         <div className="flex justify-between text-slate-600">
                             <span>Pajak</span>
                             <span>{formatRupiah(taxValue)}</span>
+                        </div>
+                        <div className="flex justify-between text-slate-600">
+                            <span>Biaya Packing</span>
+                            <span>{formatRupiah(packingFee)}</span>
+                        </div>
+                        <div className="flex justify-between text-slate-600">
+                            <span>Ongkir</span>
+                            <span>{formatRupiah(shippingFeeValue)}</span>
                         </div>
                         <div className="flex justify-between border-t border-slate-200 pt-1 font-semibold text-slate-900">
                             <span>Total</span>

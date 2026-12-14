@@ -63,7 +63,7 @@ class ReportController extends Controller
         return response()->streamDownload(function () use ($sales) {
             $handle = fopen('php://output', 'w');
             fwrite($handle, "\xEF\xBB\xBF");
-            fputcsv($handle, ['Invoice', 'Tanggal', 'Kasir', 'Metode Bayar', 'Jumlah Item', 'Subtotal', 'Diskon', 'Pajak', 'Total']);
+            fputcsv($handle, ['Invoice', 'Tanggal', 'Kasir', 'Metode Bayar', 'Jumlah Item', 'Subtotal', 'Diskon', 'Pajak', 'Biaya Packing', 'Ongkir', 'Total']);
 
             foreach ($sales as $sale) {
                 fputcsv($handle, [
@@ -75,6 +75,8 @@ class ReportController extends Controller
                     $sale->subtotal,
                     $sale->discount,
                     $sale->tax,
+                    $sale->packing_fee,
+                    $sale->shipping_fee,
                     $sale->total,
                 ]);
             }

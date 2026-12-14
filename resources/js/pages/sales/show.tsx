@@ -131,6 +131,14 @@ export default function SaleShow() {
                             <span className="text-slate-500">Pajak</span>
                             <span>{formatRupiah(sale.tax)}</span>
                         </div>
+                        <div className="flex justify-between">
+                            <span className="text-slate-500">Biaya Packing</span>
+                            <span>{formatRupiah(sale.packing_fee)}</span>
+                        </div>
+                        <div className="flex justify-between">
+                            <span className="text-slate-500">Ongkir</span>
+                            <span>{formatRupiah(sale.shipping_fee)}</span>
+                        </div>
                         <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-semibold text-slate-900">
                             <span>Total</span>
                             <span>{formatRupiah(sale.total)}</span>

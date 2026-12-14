@@ -45,6 +45,7 @@ class CheckoutTest extends TestCase
             'payment_method' => 'cash',
             'paid' => 50000,
             'discount' => 0,
+            'shipping_fee' => 0,
             'note' => '',
             'items' => [
                 ['product_id' => $product->id, 'qty' => 2, 'discount' => 0],
@@ -67,8 +68,10 @@ class CheckoutTest extends TestCase
             'id' => $sale->id,
             'status' => 'completed',
             'subtotal' => 20000,
-            'total' => 20000,
-            'change' => 30000,
+            'packing_fee' => 1000,
+            'shipping_fee' => 0,
+            'total' => 21000,
+            'change' => 29000,
         ]);
         $this->assertDatabaseHas('sale_items', [
             'sale_id' => $sale->id,
@@ -137,7 +140,7 @@ class CheckoutTest extends TestCase
 
         $this->actingAs($user)->post('/pos/checkout', $payload)->assertRedirect();
 
-        $this->assertDatabaseHas('sales', ['subtotal' => 20000, 'total' => 20000]);
+        $this->assertDatabaseHas('sales', ['subtotal' => 20000, 'total' => 21000]);
     }
 
     public function test_tax_from_settings_is_applied(): void
@@ -149,6 +152,41 @@ class CheckoutTest extends TestCase
 
         $this->actingAs($user)->post('/pos/checkout', $this->payload($product))->assertRedirect();
 
-        $this->assertDatabaseHas('sales', ['tax' => 2000, 'total' => 22000]);
+        $this->assertDatabaseHas('sales', ['tax' => 2000, 'total' => 23000]);
+    }
+
+    public function test_packing_fee_is_fixed_and_shipping_fee_is_included(): void
+    {
+        $user = User::factory()->create(['role' => 'kasir']);
+        $product = $this->makeProduct();
+
+        $payload = $this->payload($product, [
+            'paid' => 100000,
+            'packing_fee' => 50000,
+            'shipping_fee' => 15000,
+        ]);
+
+        $this->actingAs($user)->post('/pos/checkout', $payload)->assertRedirect();
+
+        $this->assertDatabaseHas('sales', [
+            'subtotal' => 20000,
+            'packing_fee' => 1000,
+            'shipping_fee' => 15000,
+            'total' => 36000,
+            'change' => 64000,
+        ]);
+    }
+
+    public function test_negative_shipping_fee_is_rejected(): void
+    {
+        $user = User::factory()->create(['role' => 'kasir']);
+        $product = $this->makeProduct();
+
+        $this->actingAs($user)
+            ->from('/pos')
+            ->post('/pos/checkout', $this->payload($product, ['shipping_fee' => -1000]))
+            ->assertSessionHasErrors('shipping_fee');
+
+        $this->assertDatabaseCount('sales', 0);
     }
 }
