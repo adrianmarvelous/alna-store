@@ -39,7 +39,7 @@ export default defineConfig({
             strategies: 'injectManifest',
             srcDir: 'resources/js',
             filename: 'sw.ts',
-            registerType: 'prompt',
+            registerType: 'autoUpdate',
             injectRegister: false,
             base: '/',
             scope: '/',

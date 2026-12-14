@@ -13,6 +13,13 @@ declare const self: ServiceWorkerGlobalScope & {
 precacheAndRoute(self.__WB_MANIFEST);
 cleanupOutdatedCaches();
 
+const PAGE_CACHE = 'alna-pages';
+
+self.addEventListener('install', () => {
+    // Langsung aktifkan versi baru agar cache halaman dari build lama tidak tersaji lagi.
+    void self.skipWaiting();
+});
+
 self.addEventListener('message', (event) => {
     const data = (event as ExtendableMessageEvent).data as { type?: string } | undefined;
 
@@ -21,15 +28,21 @@ self.addEventListener('message', (event) => {
     }
 });
 
-self.addEventListener('activate', () => {
-    void self.clients.claim();
+self.addEventListener('activate', (event) => {
+    event.waitUntil(
+        (async () => {
+            const keys = await caches.keys();
+            await Promise.all(keys.filter((key) => key === PAGE_CACHE).map((key) => caches.delete(key)));
+            await self.clients.claim();
+        })(),
+    );
 });
 
 // Halaman: network-first, dengan cache agar halaman yang pernah dibuka tetap bisa diakses offline.
 registerRoute(
     ({ request }) => request.mode === 'navigate',
     new NetworkFirst({
-        cacheName: 'alna-pages',
+        cacheName: PAGE_CACHE,
         networkTimeoutSeconds: 4,
         plugins: [new CacheableResponsePlugin({ statuses: [0, 200] })],
     }),
